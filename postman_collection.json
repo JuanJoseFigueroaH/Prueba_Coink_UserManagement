@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "User Management API",
+    "description": "Colección de endpoints para la API de gestión de usuarios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:5001/health",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Paramétricas",
+      "item": [
+        {
+          "name": "Obtener Países",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/parametricas/paises",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "parametricas", "paises"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Departamentos por País",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/parametricas/paises/1/departamentos",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "parametricas", "paises", "1", "departamentos"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Municipios por Departamento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/parametricas/departamentos/1/municipios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "parametricas", "departamentos", "1", "municipios"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez García\",\n  \"telefono\": \"+57 300 123 4567\",\n  \"idPais\": 1,\n  \"idDepartamento\": 1,\n  \"idMunicipio\": 1,\n  \"direccion\": \"Calle 123 #45-67, Apartamento 101, Barrio El Poblado\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Todos los Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios/1",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez García Actualizado\",\n  \"telefono\": \"+57 300 999 8888\",\n  \"idPais\": 1,\n  \"idDepartamento\": 1,\n  \"idMunicipio\": 2,\n  \"direccion\": \"Nueva Calle 456 #78-90, Apartamento 202\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios/1",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios/1",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Casos de Prueba - Validaciones",
+      "item": [
+        {
+          "name": "Error - Nombre Vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\",\n  \"telefono\": \"+57 300 123 4567\",\n  \"idPais\": 1,\n  \"idDepartamento\": 1,\n  \"idMunicipio\": 1,\n  \"direccion\": \"Calle 123 #45-67\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Error - Teléfono Inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"telefono\": \"ABC123\",\n  \"idPais\": 1,\n  \"idDepartamento\": 1,\n  \"idMunicipio\": 1,\n  \"direccion\": \"Calle 123 #45-67\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Error - País Inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"telefono\": \"+57 300 123 4567\",\n  \"idPais\": 999,\n  \"idDepartamento\": 1,\n  \"idMunicipio\": 1,\n  \"direccion\": \"Calle 123 #45-67\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Error - Departamento No Pertenece a País",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"telefono\": \"+57 300 123 4567\",\n  \"idPais\": 1,\n  \"idDepartamento\": 6,\n  \"idMunicipio\": 1,\n  \"direccion\": \"Calle 123 #45-67\"\n}"
+            },
+            "url": {
+              "raw": "https://localhost:5001/api/usuarios",
+              "protocol": "https",
+              "host": ["localhost"],
+              "port": "5001",
+              "path": ["api", "usuarios"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
